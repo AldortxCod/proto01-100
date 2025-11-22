@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kallpa Sales AI - De chat a entrega en 60 segundos</title>
+    <style>
+        :root {
+            --azul-kallpa: #1A73E8;
+            --amarillo-energia: #F4B400;
+            --gris-carbon: #333333;
+            --gris-claro: #f5f5f5;
+            --blanco: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Roboto', sans-serif;
+        }
+        
+        body {
+            background-color: var(--gris-claro);
+            color: var(--gris-carbon);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--azul-kallpa), #0d47a1);
+            color: var(--blanco);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: var(--amarillo-energia);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--amarillo-energia);
+        }
+        
+        .cta-button {
+            background-color: var(--amarillo-energia);
+            color: var(--gris-carbon);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #ffc107;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(26, 115, 232, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231A73E8"/><path d="M0 0L100 100M100 0L0 100" stroke="%231557B0" stroke-width="1"/></svg>');
+            color: var(--blanco);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            border: 3px solid var(--blanco);
+            object-fit: cover;
+        }
+        
+        .hero h1 {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .secondary-button {
+            background-color: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--blanco);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .secondary-button:hover {
+            background-color: var(--blanco);
+            color: var(--azul-kallpa);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--blanco);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--azul-kallpa);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--gris-claro);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--azul-kallpa);
+            position: relative;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-logo {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 1px solid var(--blanco);
+            object-fit: cover;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--azul-kallpa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--blanco);
+            font-size: 30px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--azul-kallpa);
+        }
+        
+        /* Demo Section */
+        .demo {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--gris-claro), #e0e0e0);
+        }
+        
+        .demo-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .demo-content {
+            flex: 1;
+        }
+        
+        .demo-visual {
+            flex: 1;
+            background-color: var(--blanco);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .demo-logo {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            border: 2px solid var(--blanco);
+            z-index: 10;
+            object-fit: cover;
+        }
+        
+        .chat-container {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            position: relative;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--azul-kallpa);
+            color: var(--blanco);
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background-color: var(--blanco);
+            color: var(--gris-carbon);
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .payment-qr {
+            background-color: var(--blanco);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background-color: #f0f0f0;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--gris-carbon);
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background-color: var(--blanco);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background-color: var(--gris-claro);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-logo {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            opacity: 0.7;
+            object-fit: cover;
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--amarillo-energia);
+            transform: scale(1.05);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--amarillo-energia);
+            color: var(--gris-carbon);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-bottom-left-radius: 10px;
+        }
+        
+        .pricing-card h3 {
+            margin-bottom: 20px;
+            color: var(--azul-kallpa);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--gris-carbon);
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #777;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Team Section */
+        .team {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--gris-claro), #e0e0e0);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            position: relative;
+        }
+        
+        .team-logo {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 1px solid var(--blanco);
+            object-fit: cover;
+        }
+        
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--azul-kallpa);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gris-carbon);
+            color: var(--blanco);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .footer-logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 2px solid var(--amarillo-energia);
+            object-fit: cover;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--amarillo-energia);
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--amarillo-energia);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--azul-kallpa);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Floating Logo */
+        .floating-logo {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            border: 2px solid var(--blanco);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+            object-fit: cover;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .demo-container {
+                flex-direction: column;
+            }
+            
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            .hero-logo, .floating-logo {
+                display: none;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&family=Montserrat:wght@700&family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Floating Logo -->
+    <img src="logokallpa.jpg" alt="Kallpa Sales AI" class="floating-logo">
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logokallpa.jpg" alt="Kallpa Sales AI" class="logo-img">
+                    <div class="logo-text">Kallpa <span>Sales AI</span></div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#caracteristicas">Características</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                        <li><a href="#equipo">Equipo</a></li>
+                    </ul>
+                </nav>
+                <a href="#precios" class="cta-button">Comenzar Gratis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <img src="logokallpa.jpg" alt="Kallpa Sales AI" class="hero-logo">
+        <div class="container">
+            <h1>De chat a entrega en <span style="color: var(--amarillo-energia)">60 segundos</span></h1>
+            <p>Kallpa Sales AI es un asistente de ventas "Bolivia-first" que opera dentro de Telegram y WhatsApp, permitiendo completar todo el proceso de venta en menos de un minuto.</p>
+            <div class="hero-buttons">
+                <a href="#demo" class="cta-button">Ver Demo</a>
+                <a href="#precios" class="secondary-button">Planes y Precios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="caracteristicas">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir Kallpa Sales AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="feature-logo">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Velocidad Extrema</h3>
+                    <p>Cierra ventas completas en menos de 60 segundos, desde la consulta hasta la coordinación de entrega.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="feature-logo">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Asistente Inteligente</h3>
+                    <p>Responde consultas sobre precios, tallas, colores y stock de forma automática e instantánea.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="feature-logo">
+                    <div class="feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>Pagos en Bolivianos</h3>
+                    <p>Genera links o QR de pago en moneda local y permite contraentrega para mayor flexibilidad.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="feature-logo">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Logística Integrada</h3>
+                    <p>Calcula automáticamente costo y tiempo de envío por zonas de La Paz y El Alto.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="feature-logo">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Copiloto para Vendedores</h3>
+                    <p>Recibe sugerencias inteligentes, atajos para generar pagos y herramientas de seguimiento.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="feature-logo">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Métricas en Tiempo Real</h3>
+                    <p>Accede a análisis detallados de tus ventas, conversiones y comportamiento de clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2 class="section-title">Experiencia de Usuario</h2>
+            <div class="demo-container">
+                <div class="demo-content">
+                    <h3>Así funciona Kallpa Sales AI</h3>
+                    <p>Nuestro asistente conversacional integrado en Telegram y WhatsApp transforma la experiencia de compra-venta:</p>
+                    <ul style="margin-top: 20px; margin-left: 20px;">
+                        <li style="margin-bottom: 10px;">El cliente consulta por un producto</li>
+                        <li style="margin-bottom: 10px;">Kallpa responde inmediatamente con información detallada</li>
+                        <li style="margin-bottom: 10px;">Genera opciones de pago en BS</li>
+                        <li style="margin-bottom: 10px;">Coordina la entrega según la ubicación</li>
+                        <li style="margin-bottom: 10px;">Confirma el pedido por voz o texto</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: var(--azul-kallpa);">Todo en menos de 60 segundos</p>
+                </div>
+                <div class="demo-visual">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="demo-logo">
+                    <div class="chat-container">
+                        <div class="message user-message">
+                            Hola, ¿tienen esta chaqueta en talla M?
+                            <div class="message-time">10:30</div>
+                        </div>
+                        <div class="message bot-message">
+                            ¡Hola! Sí, tenemos la chaqueta en talla M disponible. Tenemos en color negro y azul. Precio: 180 Bs.
+                            <div class="message-time">10:30</div>
+                        </div>
+                        <div class="message user-message">
+                            Perfecto, quiero la azul. ¿Cómo puedo pagar?
+                            <div class="message-time">10:31</div>
+                        </div>
+                        <div class="message bot-message">
+                            Excelente elección. Te envío opciones de pago:
+                            <div class="payment-qr">
+                                <div class="qr-code">QR de Pago</div>
+                                <p>Escanea para pagar 180 Bs</p>
+                                <p>O <a href="#" style="color: var(--azul-kallpa);">haz clic aquí</a> para pagar por link</p>
+                            </div>
+                            <div class="message-time">10:31</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="precios">
+        <div class="container">
+            <h2 class="section-title">Planes y Precios</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="pricing-logo">
+                    <h3>Gratuito</h3>
+                    <div class="price">0 Bs<span>/mes</span></div>
+                    <ul class="pricing-features">
+                        <li>0-50 conversaciones/mes</li>
+                        <li>Asistente básico</li>
+                        <li>Soporte por email</li>
+                        <li>1 usuario</li>
+                    </ul>
+                    <a href="#" class="cta-button">Comenzar</a>
+                </div>
+                <div class="pricing-card popular">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="pricing-logo">
+                    <div class="popular-badge">MÁS POPULAR</div>
+                    <h3>Esencial</h3>
+                    <div class="price">15-25$<span>/mes</span></div>
+                    <ul class="pricing-features">
+                        <li>500 conversaciones/mes</li>
+                        <li>Pagos integrados</li>
+                        <li>Cálculo de delivery</li>
+                        <li>Confirmación por voz</li>
+                        <li>Hasta 3 usuarios</li>
+                    </ul>
+                    <a href="#" class="cta-button">Probar Gratis</a>
+                </div>
+                <div class="pricing-card">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="pricing-logo">
+                    <h3>Pro</h3>
+                    <div class="price">40-60$<span>/mes</span></div>
+                    <ul class="pricing-features">
+                        <li>Conversaciones ilimitadas</li>
+                        <li>Copiloto IA avanzado</li>
+                        <li>Métricas detalladas</li>
+                        <li>Soporte premium</li>
+                        <li>Usuarios ilimitados</li>
+                    </ul>
+                    <a href="#" class="cta-button">Contactar Ventas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="equipo">
+        <div class="container">
+            <h2 class="section-title">Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="team-logo">
+                    <div class="member-photo">OM</div>
+                    <h3>Oscar Hugo Mendoza Vargas</h3>
+                    <p>CEO & Líder Técnico</p>
+                </div>
+                <div class="team-member">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="team-logo">
+                    <div class="member-photo">MB</div>
+                    <h3>Mikaela Belen Cordova Vasquez</h3>
+                    <p>CMO & Diseño UX/UI</p>
+                </div>
+                <div class="team-member">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="team-logo">
+                    <div class="member-photo">DA</div>
+                    <h3>Diego Andres Gutierrez Flores</h3>
+                    <p>CTO & Desarrollo Backend</p>
+                </div>
+                <div class="team-member">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="team-logo">
+                    <div class="member-photo">ES</div>
+                    <h3>Elizabeth Suzaño Condori</h3>
+                    <p>COO & Gestión de Proyectos</p>
+                </div>
+                <div class="team-member">
+                    <img src="logokallpa.jpg" alt="Kallpa" class="team-logo">
+                    <div class="member-photo">JA</div>
+                    <h3>José Alejandro Fernandez Sanchez</h3>
+                    <p>Desarrollo Frontend & IA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="logokallpa.jpg" alt="Kallpa Sales AI" class="footer-logo-img">
+                    <div>
+                        <h3>Kallpa Sales AI</h3>
+                        <p>Impulsando a emprendedores y tiendas de moda de La Paz y El Alto con inteligencia artificial conversacional.</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#caracteristicas">Características</a></li>
+                        <li><a href="#demo">Demo Interactiva</a></li>
+                        <li><a href="#precios">Planes y Precios</a></li>
+                        <li><a href="#equipo">Nuestro Equipo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> La Paz, Bolivia</li>
+                        <li><i class="fas fa-phone"></i> +591 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> hola@kallpasales.ai</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Kallpa Sales AI. Todos los derechos reservados. | Universidad Mayor de San Andrés - Carrera de Informática</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Demo chat animation
+            const chatContainer = document.querySelector('.chat-container');
+            if (chatContainer) {
+                setTimeout(() => {
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 500);
+            }
+            
+            // Add hover effect to team members
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach(member => {
+                member.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                member.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
